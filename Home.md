@@ -186,6 +186,42 @@ ampm: true
 - **Description:** Default time picker to current time
 - **Data Attribute:** `data-timepicker-default-now`
 
+#### `hoursStep`
+- **Type:** `integer`
+- **Default:** `1`
+- **Description:** Step interval for hours input (e.g., 2 = every 2 hours)
+- **Data Attribute:** `data-hours-step`
+
+#### `minutesStep`
+- **Type:** `integer`
+- **Default:** `1`
+- **Description:** Step interval for minutes input (e.g., 15 = every 15 minutes)
+- **Data Attribute:** `data-minutes-step`
+
+#### `minHours`
+- **Type:** `integer`
+- **Default:** `0` (24-hour) or `1` (12-hour)
+- **Description:** Minimum selectable hour
+- **Data Attribute:** `data-min-hours`
+
+#### `maxHours`
+- **Type:** `integer`
+- **Default:** `23` (24-hour) or `12` (12-hour)
+- **Description:** Maximum selectable hour
+- **Data Attribute:** `data-max-hours`
+
+#### `minMinutes`
+- **Type:** `integer`
+- **Default:** `0`
+- **Description:** Minimum selectable minutes
+- **Data Attribute:** `data-min-minutes`
+
+#### `maxMinutes`
+- **Type:** `integer`
+- **Default:** `59`
+- **Description:** Maximum selectable minutes
+- **Data Attribute:** `data-max-minutes`
+
 ### UI Behavior Options
 
 #### `autoClose`
@@ -307,6 +343,10 @@ All options can be set via HTML data attributes. The datepicker automatically re
        data-today-button="true"
        data-clear-button="true"
        data-close-button="true"
+       data-hours-step="1"
+       data-minutes-step="15"
+       data-min-hours="8"
+       data-max-hours="18"
        data-fdatepicker>
 ```
 
@@ -379,11 +419,17 @@ Destroy the datepicker instance and clean up.
 <div class="selected-dates-display"></div>
 ```
 
-#### Date and Time Picker
+#### Date and Time Picker with Constraints
 ```html
 <input type="text" 
        data-timepicker="true" 
-       data-format="m/d/Y h:i A">
+       data-format="m/d/Y h:i A"
+       data-hours-step="1"
+       data-minutes-step="15"
+       data-min-hours="9"
+       data-max-hours="5"
+       data-min-minutes="0"
+       data-max-minutes="45">
 ```
 
 #### Localized Date Picker (Monday first)
@@ -465,6 +511,32 @@ const timePicker12 = new FDatepicker(document.getElementById('datetime-input'), 
     ampm: true,
     format: 'm/d/Y h:i A',
     timepickerDefaultNow: false
+});
+
+// Time picker with constraints and steps
+const constrainedTimePicker = new FDatepicker(document.getElementById('business-hours'), {
+    timepicker: true,
+    ampm: false,
+    format: 'Y-m-d H:i',
+    hoursStep: 1,
+    minutesStep: 15,        // 15-minute intervals
+    minHours: 9,           // 9 AM earliest
+    maxHours: 17,          // 5 PM latest
+    minMinutes: 0,
+    maxMinutes: 45         // No appointments after :45
+});
+
+// 12-hour format with business hour constraints
+const businessHours12 = new FDatepicker(document.getElementById('appointment-time'), {
+    timepicker: true,
+    ampm: true,
+    format: 'm/d/Y h:i A',
+    hoursStep: 1,
+    minutesStep: 30,       // 30-minute intervals
+    minHours: 9,           // 9 AM earliest (in 12-hour this is 9)
+    maxHours: 5,           // 5 PM latest (in 12-hour this is 5)
+    minMinutes: 0,
+    maxMinutes: 30
 });
 ```
 
