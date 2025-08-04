@@ -379,6 +379,18 @@ Toggle the datepicker popup.
 #### `destroy()`
 Destroy the datepicker instance and clean up.
 
+#### `update()`
+Change options of an existing picker. Example:
+```javascript
+const input = document.getElementById('localized-rec-start-date');
+
+// Update option
+input._fdatepicker.update('multiple', true);
+
+// Or upate multiple
+picker.update({ multiple: true, todayButton: true });
+```
+
 ## Format Tokens
 
 | Token | Description | Example |
