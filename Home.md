@@ -29,12 +29,14 @@ const datepicker = new FDatepicker(inputElement, {
 ```
 
 ### HTML Data Attributes
+Use data-attributes as you would options:
 ```html
 <input type="text" 
        data-format="m/d/Y" 
        data-auto-close="true"
-       data-fdatepicker>
+       >
 ```
+A field with class "fdatepicker-input" will get converted to a datepicker automatically.
 
 ## Configuration Options
 
