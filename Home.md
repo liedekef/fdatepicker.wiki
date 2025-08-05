@@ -391,6 +391,13 @@ input._fdatepicker.update('multiple', true);
 picker.update({ multiple: true, todayButton: true });
 ```
 
+#### `setDate()`
+Set the date of the datepicker. Expects a date or an array of dates as argument
+```javascript
+const newdate = new Date();
+picker.setDate(newdate);
+```
+
 ## Format Tokens
 
 | Token | Description | Example |
