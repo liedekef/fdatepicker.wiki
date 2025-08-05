@@ -392,7 +392,7 @@ picker.update({ multiple: true, todayButton: true });
 ```
 
 #### `setDate()`
-Set the date of the datepicker. Expects a date or an array of dates as argument
+Set the date of the datepicker. Expects a date object or an array of date objects as argument
 ```javascript
 const newdate = new Date();
 picker.setDate(newdate);
@@ -785,6 +785,8 @@ You can pre-fill the datepicker with dates using data attributes:
        data-multiple="true" 
        data-fdatepicker>
 ```
+
+The format is yyyy-mm-dd for dates alone, or yyyy-mm-ddThh:mm:ss for a full datetime field. See [Javascript Date time string format](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_time_string_format) for more info.
 
 ## Keyboard Navigation
 
