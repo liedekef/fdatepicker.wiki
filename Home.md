@@ -141,11 +141,11 @@ disabledDates: ['2023-12-25', '2023-12-31']
 - **Description:** Separator for multiple dates in input field
 - **Data Attribute:** `data-multiple-separator`
 
-#### `altFieldMultipleDatesSeparator`
+#### `altFieldMultipleSeparator`
 - **Type:** `string`
 - **Default:** `','`
 - **Description:** Separator for multiple dates in alternative field
-- **Data Attribute:** `data-alt-field-multiple-dates-separator`
+- **Data Attribute:** `data-alt-field-multiple-separator`
 
 #### `multipleDisplaySelector`
 - **Type:** `string`
@@ -165,6 +165,12 @@ disabledDates: ['2023-12-25', '2023-12-31']
 - **Default:** `false`
 - **Description:** Enable time selection
 - **Data Attribute:** `data-timepicker`
+
+#### `timeOnly`
+- **Type:** `boolean`
+- **Default:** `false`
+- **Description:** Enable only time selection, no datepicker
+- **Data Attribute:** `data-time-only`
 
 #### `ampm`
 - **Type:** `boolean`
