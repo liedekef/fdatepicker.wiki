@@ -76,12 +76,12 @@ format: 'm/d/Y h:i A' // 12/25/2023 2:30 PM
 
 ### Date Selection Options
 
-#### `startView`
+#### `view`
 - **Type:** `string`
 - **Default:** `'days'`
 - **Options:** `'days'`, `'months'`, `'years'`
 - **Description:** Initial view when datepicker opens
-- **Data Attribute:** `data-start-view`
+- **Data Attribute:** `data-view`
 
 #### `minDate`
 - **Type:** `Date` or `string`
