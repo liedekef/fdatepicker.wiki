@@ -787,7 +787,7 @@ You can pre-fill the datepicker with dates using data attributes:
 ### Multiple Dates
 ```html
 <input type="text" 
-       data-dates="2023-12-25,2023-12-26,2023-12-27" 
+       data-date="2023-12-25,2023-12-26,2023-12-27" 
        data-multiple="true" 
        data-fdatepicker>
 ```
