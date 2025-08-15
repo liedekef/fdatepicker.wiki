@@ -36,7 +36,6 @@ Use data-attributes as you would options:
        data-auto-close="true"
        >
 ```
-A field with class "fdatepicker-input" will get converted to a datepicker automatically.
 
 ## Configuration Options
 
@@ -45,7 +44,7 @@ A field with class "fdatepicker-input" will get converted to a datepicker automa
 #### `format`
 - **Type:** `string`
 - **Default:** `'m/d/Y'` (or from locale)
-- **Description:** The display format for dates in the input field
+- **Description:** The display format for dates in the input field, see [Format Tokens](#format-tokens) for the complete list of supported formats.
 - **Data Attribute:** `data-format`
 
 ```javascript
@@ -149,7 +148,7 @@ disabledDates: ['2023-12-25', '2023-12-31']
 
 #### `multipleDisplaySelector`
 - **Type:** `string`
-- **Default:** `'.selected-dates-display'`
+- **Default:** empty
 - **Description:** CSS selector for element to display selected dates info
 - **Data Attribute:** `data-multiple-display-selector`
 
@@ -405,6 +404,8 @@ picker.setDate(newdate);
 ```
 
 ## Format Tokens
+
+FDatepicker supports about the same format PHP does for date/times, which makes it very easy to use.
 
 | Token | Description | Example |
 |-------|-------------|---------|
