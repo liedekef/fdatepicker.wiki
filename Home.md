@@ -173,7 +173,7 @@ disabledDates: ['2023-12-25', '2023-12-31']
 
 #### `ampm`
 - **Type:** `boolean`
-- **Default:** Auto-detected from format, or `true`
+- **Default:** Auto-detected from format, or `false`
 - **Description:** Use 12-hour format with AM/PM
 - **Data Attribute:** `data-ampm`
 
@@ -266,6 +266,11 @@ firstDayOfWeek: 0  // Sunday
 - **Default:** `true`
 - **Description:** Show "Close" button
 - **Data Attribute:** `data-close-button`
+
+### Hooks
+#### `onOpen`
+#### `onClose`
+#### `onSelect`
 
 ### Localization Options
 
@@ -381,8 +386,9 @@ Close the datepicker popup.
 #### `toggle()`
 Toggle the datepicker popup.
 
-#### `destroy()`
+#### `destroy()`, `FDatepicker.destroyAll()` and `FDatepicker.cleanup()`
 Destroy the datepicker instance and clean up.
+Next to that, you can use FDatepicker.destroyAll() to destroy all instances or FDatepicker.cleanup() to clean up lingering instances
 
 #### `update()`
 Change options of an existing picker. Example:
