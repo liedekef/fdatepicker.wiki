@@ -249,6 +249,20 @@ firstDayOfWeek: 1  // Monday
 firstDayOfWeek: 0  // Sunday
 ```
 
+#### `weekendDays`
+- **Type:** `array` of `strings`
+- **Default:** `[0,6]`
+- **Description:** Array of dates considered as weekend days (0=Sunday, 6=Saturday)
+- **Data Attribute:** `data-weekend-days` (comma-separated)
+
+```javascript
+weekendDays: [5,6]
+```
+
+```html
+<input data-weekend-days="5,6">
+```
+
 #### `todayButton`
 - **Type:** `boolean`
 - **Default:** `true`
