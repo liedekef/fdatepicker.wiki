@@ -239,7 +239,7 @@ ampm: true
 
 #### `firstDayOfWeek`
 - **Type:** `integer`
-- **Default:** `0` (Sunday)
+- **Default:** taken from locale, or `1` if not set anywhere (Monday)
 - **Options:** `0` (Sunday) through `6` (Saturday)
 - **Description:** First day of the week
 - **Data Attribute:** `data-first-day-of-week`
