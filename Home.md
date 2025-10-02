@@ -609,11 +609,10 @@ document.getElementById('date-input').addEventListener('change', function(e) {
 });
 
 // Programmatic control
-document.getElementById('open-btn').addEventListener('click', () => {
-    // Defer opening so the current click finishes bubbling *before* the popup exists
-    setTimeout(() => {
-        picker.open();
-    }, 0);
+document.getElementById('open-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // needed
+    picker.open();
 });
 
 // the next is not really needed, since any click outside a datepicker will close the datepicker
