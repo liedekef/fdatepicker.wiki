@@ -114,6 +114,21 @@ disabledDates: ['2023-12-25', '2023-12-31']
 <input data-disabled-dates="2023-12-25,2023-12-31">
 ```
 
+#### `disabledDays`
+- **Type:** `array` of `integers`
+- **Default:** `[]`
+- **Description:** Array of days of the week to disable (0=Sunday, 6=Saturday)
+- **Data Attribute:** `data-disabled-days` (comma-separated)
+
+Example to disable all weekends:
+```javascript
+disabledDays: [0, 6] 
+```
+
+```html
+<input data-disabled-days="0,6">
+```
+
 ### Range Selection Options
 
 #### `range`
