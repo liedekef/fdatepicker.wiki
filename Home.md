@@ -438,7 +438,7 @@ const newdate = new Date();
 picker.setDate(newdate);
 ```
 
-This function takes an optional second argument that can influence the onSelect-function: by default the onSelect is not executed when calling setDater, setting the second argument to 'true' will execute the onSelect function too (if present).
+This function takes an optional second argument that can influence the onSelect-function: by default the onSelect is also executed when calling setDater, setting the second argument to 'false' will prevent the execution of the onSelect function (if present).
 
 ## Format Tokens
 
