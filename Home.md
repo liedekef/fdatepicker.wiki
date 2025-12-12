@@ -438,6 +438,8 @@ const newdate = new Date();
 picker.setDate(newdate);
 ```
 
+This function takes an optional second argument that can influence the onSelect-function: by default the onSelect is not executed when calling setDater, setting the second argument to 'true' will execute the onSelect function too (if present).
+
 ## Format Tokens
 
 FDatepicker supports about the same format PHP does for date/times, which makes it very easy to use.
