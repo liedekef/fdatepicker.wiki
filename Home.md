@@ -59,17 +59,23 @@ format: 'm/d/Y h:i A' // 12/25/2023 2:30 PM
 #### `altFormat`
 - **Type:** `string`
 - **Default:** `'Y-m-d'`
-- **Description:** Format for the alternative field (usually machine-readable)
+- **Description:** Format for the alternative field (usually machine-readable). When `altFormat` is set without an explicit `altField`, FDatepicker automatically creates a hidden input field right after the visible input. The `name` attribute is moved from the visible input to the hidden one, so only the machine-readable value gets submitted — exactly like `<input type="date">` behaves natively.
 - **Data Attribute:** `data-alt-format`
 
 #### `altField`
 - **Type:** `string`
 - **Default:** `null`
-- **Description:** ID of an alternative input field to store formatted date
+- **Description:** ID of an alternative input field to store the date in `altFormat`. If omitted while `altFormat` is set, FDatepicker creates the hidden field automatically (see `altFormat` above).
 - **Data Attribute:** `data-alt-field`
 
 ```html
-<input type="text" id="display-date" data-alt-field="hidden-date">
+<!-- Shorthand: no hidden field needed, FDatepicker creates it automatically -->
+<input type="text" id="display-date" name="date"
+       data-format="d/m/Y" data-alt-format="Y-m-d">
+
+<!-- Explicit: manage the hidden field yourself -->
+<input type="text" id="display-date" data-format="d/m/Y"
+       data-alt-field="hidden-date" data-alt-format="Y-m-d">
 <input type="hidden" id="hidden-date" name="date">
 ```
 
@@ -511,9 +517,17 @@ FDatepicker supports about the same format PHP does for date/times, which makes 
        data-max-date="2023-12-31">
 ```
 
-#### With Alternative Field
+#### With Alternative Field (shorthand)
 ```html
-<input type="text" id="display" data-alt-field="hidden">
+<!-- Only data-alt-format needed; FDatepicker auto-creates the hidden field -->
+<input type="text" id="display" name="date"
+       data-format="d/m/Y" data-alt-format="Y-m-d">
+```
+
+#### With Alternative Field (explicit)
+```html
+<input type="text" id="display" data-format="d/m/Y"
+       data-alt-field="hidden" data-alt-format="Y-m-d">
 <input type="hidden" id="hidden" name="date">
 ```
 
@@ -607,10 +621,17 @@ const businessHours12 = new FDatepicker(document.getElementById('appointment-tim
 
 #### Working with Alternative Fields
 ```javascript
+// Shorthand: no hidden field in HTML needed
 const picker = new FDatepicker(document.getElementById('display-field'), {
-    format: 'F j, Y',           // Human-readable format
-    altField: 'hidden-field',   // Hidden field ID
-    altFormat: 'Y-m-d'          // Database-friendly format
+    format: 'F j, Y',       // Human-readable display format
+    altFormat: 'Y-m-d'      // Machine-readable format; hidden field is created automatically
+});
+
+// Explicit: point to an existing hidden field
+const picker = new FDatepicker(document.getElementById('display-field'), {
+    format: 'F j, Y',
+    altField: 'hidden-field',
+    altFormat: 'Y-m-d'
 });
 ```
 
@@ -712,8 +733,7 @@ const bookingPicker = new FDatepicker(document.getElementById('booking-date'), {
     disabledDates: ['2024-01-01', '2024-12-25'], // Holidays
     firstDayOfWeek: 1, // Monday first
     autoClose: true,
-    altField: 'booking-date-iso',
-    altFormat: 'Y-m-d',
+    altFormat: 'Y-m-d',  // Hidden field created automatically; name="booking-date" moves to it
     todayButton: true,
     clearButton: true
 });
