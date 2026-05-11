@@ -27,6 +27,18 @@ const datepicker = new FDatepicker(inputElement, {
     autoClose: true
 });
 ```
+with inputElement being a selector. Example:
+
+```javascript
+const datepicker = new FDatepicker('#mydateField', {
+    format: 'm/d/Y',
+    autoClose: true
+});
+```
+and the html:
+```html
+<input type="text" name="myDateSubmitField" id="myDateField">
+```
 
 ### HTML Data Attributes
 Use data-attributes as you would options:
