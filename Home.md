@@ -30,7 +30,7 @@ const datepicker = new FDatepicker(inputElement, {
 with inputElement being a selector. Example:
 
 ```javascript
-const datepicker = new FDatepicker('#mydateField', {
+const datepicker = new FDatepicker('#myDateField', {
     format: 'm/d/Y',
     autoClose: true
 });
