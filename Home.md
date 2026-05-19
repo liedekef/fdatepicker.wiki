@@ -458,6 +458,9 @@ picker.setDate(newdate);
 
 This function takes an optional second argument that can influence the onSelect-function: by default the onSelect is also executed when calling setDater, setting the second argument to 'false' will prevent the execution of the onSelect function (if present).
 
+#### `clear()`
+Clears the selected date and input values of both visible and invisible field
+
 ## Format Tokens
 
 FDatepicker supports about the same format PHP does for date/times, which makes it very easy to use.
