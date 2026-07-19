@@ -409,6 +409,8 @@ All options can be set via HTML data attributes. The datepicker automatically re
        data-fdatepicker>
 ```
 
+Concerning the data-date attribute use to preselect dates, read the section on [Pre-filling dates](#pre-filling-dates)
+
 ## Methods
 
 ### Static Methods
